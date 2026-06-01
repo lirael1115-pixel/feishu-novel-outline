@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <title>篇章 - 小说大纲工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FEISHU READY · NOVEL PLANNER</p>
+          <h1>篇章 <span>小说大纲工作台</span></h1>
+        </div>
+        <div class="header-actions">
+          <span id="saveStatus" class="save-status">已自动保存</span>
+          <button id="exportButton" class="ghost-button">导出 Markdown</button>
+          <button id="generateButton" class="primary-button">生成章节大纲</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-intro">
+            <p class="eyebrow">STORY MAP</p>
+            <h2 id="sidebarTitle">未命名故事</h2>
+            <p id="sidebarSummary">先填写故事设定，再生成一条可以继续修改的情节路径。</p>
+          </div>
+          <nav id="stepNav" class="step-nav" aria-label="大纲步骤">
+            <button class="step-link active" data-section="premise"><b>01</b><span>故事设定</span></button>
+            <button class="step-link" data-section="structure"><b>02</b><span>结构节点</span></button>
+            <button class="step-link" data-section="chapters"><b>03</b><span>章节大纲</span></button>
+          </nav>
+          <div class="sidebar-card">
+            <strong>写作提示</strong>
+            <p id="writingTip">先明确主角最想得到什么，以及失败后会失去什么。</p>
+          </div>
+          <button id="resetButton" class="text-button">重置当前故事</button>
+        </aside>
+
+        <section class="content">
+          <section id="premise" class="panel active">
+            <div class="section-heading">
+              <p class="eyebrow">01 · PREMISE</p>
+              <h2>先确定故事的引力中心</h2>
+              <p>填入最少的信息也可以生成。内容越具体，章节建议越贴近你的故事。</p>
+            </div>
+
+            <div class="form-grid">
+              <label class="field wide">
+                <span>小说名称</span>
+                <input id="title" type="text" placeholder="例如：雾港来信" />
+              </label>
+              <label class="field">
+                <span>类型</span>
+                <select id="genre">
+                  <option>悬疑</option>
+                  <option>奇幻</option>
+                  <option>科幻</option>
+                  <option>言情</option>
+                  <option>历史</option>
+                  <option>现实主义</option>
+                  <option>冒险</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>预计章节数</span>
+                <select id="chapterCount">
+                  <option value="8">8 章 · 短篇</option>
+                  <option value="12" selected>12 章 · 中篇</option>
+                  <option value="16">16 章 · 长篇骨架</option>
+                </select>
+              </label>
+              <label class="field wide">
+                <span>主角</span>
+                <input id="protagonist" type="text" placeholder="例如：习惯独来独往的档案修复师林默" />
+              </label>
+              <label class="field wide">
+                <span>触发事件</span>
+                <textarea id="incitingIncident" rows="3" placeholder="什么事件打破了主角原本的生活？"></textarea>
+              </label>
+              <label class="field wide">
+                <span>外部目标</span>
+                <textarea id="externalGoal" rows="3" placeholder="主角具体想完成什么？结果需要可以判断成败。"></textarea>
+              </label>
+              <label class="field">
+                <span>主要阻力</span>
+                <textarea id="opposition" rows="4" placeholder="谁或什么不断制造困难？"></textarea>
+              </label>
+              <label class="field">
+                <span>失败代价</span>
+                <textarea id="stakes" rows="4" placeholder="如果失败，主角会失去什么？"></textarea>
+              </label>
+              <label class="field">
+                <span>内在需求</span>
+                <textarea id="innerNeed" rows="4" placeholder="主角真正需要理解、放下或改变什么？"></textarea>
+              </label>
+              <label class="field">
+                <span>主题问题</span>
+                <textarea id="theme" rows="4" placeholder="例如：信任是否值得冒险？"></textarea>
+              </label>
+            </div>
+
+            <div class="callout">
+              <div>
+                <p class="eyebrow">ONE LINE STORY</p>
+                <h3>一句话故事</h3>
+              </div>
+              <p id="logline">当触发事件发生后，一位有缺陷的主角必须达成目标，否则将付出代价；但主要阻力迫使他改变。</p>
+            </div>
+
+            <div class="panel-footer">
+              <button class="primary-button next-button" data-next="structure">继续设计结构</button>
+            </div>
+          </section>
+
+          <section id="structure" class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">02 · STRUCTURE</p>
+              <h2>用七个节点控制故事压力</h2>
+              <p>节点不是必须机械遵守的比例，而是帮助你判断故事是否持续发生变化。</p>
+            </div>
+            <div id="structureCards" class="structure-grid"></div>
+            <div class="panel-footer split">
+              <button class="ghost-button next-button" data-next="premise">返回故事设定</button>
+              <button class="primary-button next-button" data-next="chapters">查看章节大纲</button>
+            </div>
+          </section>
+
+          <section id="chapters" class="panel">
+            <div class="section-heading chapter-heading">
+              <div>
+                <p class="eyebrow">03 · CHAPTERS</p>
+                <h2>章节大纲</h2>
+                <p>每章包含局部目标、阻力和结果。你可以直接修改生成内容。</p>
+              </div>
+              <button id="addChapterButton" class="ghost-button">添加章节</button>
+            </div>
+            <div id="chapterList" class="chapter-list"></div>
+            <div class="empty-state" id="chapterEmpty">
+              <h3>还没有章节</h3>
+              <p>点击“生成章节大纲”，基于你的故事设定创建第一版结构。</p>
+              <button class="primary-button" id="emptyGenerateButton">生成章节大纲</button>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
